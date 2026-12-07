@@ -7,7 +7,8 @@
 - **Observed evidence:** `AGENTS.md`, `CLAUDE.md`, `CHATGPT.md`, `docs/HANDOFF.md`, `docs/DECISIONS.md` and `docs/ROADMAP.md` are versioned.
 - **Implementation:** the project records task protocols, permanent decisions, phase evidence and next work in the repository.
 - **Validation:** the current audit confirmed the files exist and the README now links to the workflow and real captures.
-- **Limitation:** Godot was not installed in the audit environment, so the suites were not rerun.
+- **Audit evidence (2026-12-07):** all 21 suites were rerun headlessly with the official Godot 4.7.2 console binary; 21/21 exited successfully.
+- **Limitation:** this is scripted/headless evidence. Visual QA, Android export and physical-device measurements still require a separate device pass.
 - **Human participation:** owner approval of assets and gameplay remains required where documents mark `CANDIDATE` or pending.
 - **Commit reference:** pending commit on `portfolio/professional-audit`.
 

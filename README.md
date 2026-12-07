@@ -51,7 +51,7 @@ The full suite list and device-only checks are in [docs/TEST_PLAN.md](docs/TEST_
 
 ## Evidence and limitations
 
-The repository records 21 Godot suites and historical performance/mobile measurements in `docs/HANDOFF.md`. Those results are repository evidence from prior development; they were not rerun in this audit because Godot is not installed in the current environment.
+The repository contains 21 Godot suites and historical performance/mobile measurements in `docs/HANDOFF.md`. On 2026-12-07, all 21 suites were rerun headlessly with the official Godot 4.7.2 console binary: 21/21 exited successfully. The run validates scripted behavior; visual review, Android export and physical-device measurements remain separate acceptance steps.
 
 Known limitations include pending resolution tests, pending internal/closed store testing, content expansion and assets awaiting explicit approval where marked `CANDIDATE`.
 
