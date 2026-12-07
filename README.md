@@ -1,140 +1,72 @@
 # Forest Survival
 
-Jogo 2D top-down do gênero **survivor-like**, inspirado na estrutura de partidas de jogos como Vampire Survivors, mas com universo, personagens, inimigos, habilidades, arte, nomes e progressão próprios.
+[Português (Brasil)](README.pt-BR.md)
 
-## Visão
+Forest Survival is an original 2D survivor-like game built with Godot and GDScript. The player controls a forest guardian, survives escalating waves, chooses upgrades and faces a boss in an offline-first vertical slice.
 
-O jogador controla um **druida guardião da floresta** que precisa resistir a invasões demoníacas cada vez maiores. O combate é predominantemente automático; a habilidade do jogador está em movimentação, posicionamento, construção da build e escolha de melhorias.
+## Project status
 
-## Stack oficial
+**Playable vertical slice; content and publication are still in progress.** The repository contains the core loop, combat, waves, upgrades, local save, mobile input support and Android export configuration. More content, device coverage and store release remain roadmap work.
 
-- Engine: **Godot 4.7.2 stable**
-- Linguagem: **GDScript**
-- Projeto: 2D / top-down
-- Plataforma inicial: PC para desenvolvimento
-- Plataforma prioritária de publicação: Android / Google Play
-- Plataforma futura possível: Windows / Steam
-- Orientação de tela inicial: landscape
-- Arquitetura: offline-first
-- Backend: nenhum no MVP
-- Serviços pagos recorrentes: evitar
+The project is not presented as a finished commercial game.
 
-## Regra de propriedade intelectual
+## Implemented systems
 
-Forest Survival é um jogo **inspirado no gênero survivor-like**.
+- Player movement, dodge, combat, health and death.
+- Automatic weapons across multiple families: melee, projectile, area and orbital.
+- Enemy types, waves, elite and boss encounters.
+- Experience, level-up choices and permanent upgrades.
+- HUD, pause, game-over, victory and restart flows.
+- Offline local save in `user://`.
+- Virtual joystick, safe areas and Android export configuration.
+- Original visual/audio assets and real gameplay captures in [`publicacao/screenshots/`](publicacao/screenshots/).
 
-Não copiar de Vampire Survivors ou outros jogos:
-- nomes de personagens;
-- sprites;
-- ícones;
-- músicas;
-- efeitos sonoros;
-- textos;
-- mapas;
-- nomes de armas;
-- interface;
-- balanceamento exato;
-- personagens reconhecíveis;
-- qualquer asset protegido.
+## Technology and architecture
 
-Podemos reproduzir ideias genéricas do gênero, como:
-- hordas;
-- ataque automático;
-- experiência;
-- level up;
-- escolha de upgrades;
-- armas evolutivas;
-- chefes;
-- dificuldade crescente.
+- Godot 4.7.2 stable
+- GDScript
+- 2D mobile renderer with landscape layout
+- Data-oriented `Resource` files for weapons, upgrades, waves and enemies
+- Reusable components for health, hitboxes, hurtboxes and progression
+- No backend or multiplayer in the MVP
 
-## Fonte de verdade do projeto
+Gameplay logic is kept separate from visual nodes so placeholders and approved assets can evolve independently. See [docs/02_ARCHITECTURE.md](docs/02_ARCHITECTURE.md) and [docs/DECISIONS.md](docs/DECISIONS.md).
 
-Assistentes de IA **não devem usar o histórico da conversa como fonte principal**.
+## Run locally
 
-A fonte de verdade é:
+Open the repository in Godot 4.7.2 and run the main scene. The documented command is:
 
-1. `README.md`
-2. `docs/HANDOFF.md`
-3. `docs/DECISIONS.md`
-4. `docs/ROADMAP.md`
-5. documentação específica do sistema
-6. código existente
+```bash
+godot --path .
+```
 
-## Protocolo obrigatório para IA
+Run the headless suites from the project root:
 
-Antes de programar:
+```bash
+godot --headless --path . -s res://tests/test_foundation.gd
+godot --headless --path . -s res://tests/test_phase1.gd
+```
 
-1. Ler `docs/HANDOFF.md`.
-2. Ler `docs/DECISIONS.md`.
-3. Ler `docs/ROADMAP.md`.
-4. Ler os documentos relacionados à tarefa.
-5. Examinar o código existente.
-6. Não recriar sistemas que já existem.
-7. Não fazer refatorações grandes sem necessidade.
+The full suite list and device-only checks are in [docs/TEST_PLAN.md](docs/TEST_PLAN.md). Headless tests validate logic but cannot replace visual capture or Android-device validation.
 
-Ao terminar:
+## Evidence and limitations
 
-1. testar a alteração;
-2. atualizar `docs/HANDOFF.md`;
-3. atualizar `docs/CHANGELOG.md`;
-4. atualizar `docs/TODO.md`;
-5. atualizar `docs/BUGS.md`, se necessário;
-6. registrar decisões importantes em `docs/DECISIONS.md`.
+The repository contains 21 Godot suites and historical performance/mobile measurements in `docs/HANDOFF.md`. On 2026-12-07, all 21 suites were rerun headlessly with the official Godot 4.7.2 console binary: 21/21 exited successfully. The run validates scripted behavior; visual review, Android export and physical-device measurements remain separate acceptance steps.
 
-## Documentação
+Known limitations include pending resolution tests, pending internal/closed store testing, content expansion and assets awaiting explicit approval where marked `CANDIDATE`.
 
-- `docs/00_MASTER_PLAN.md` — visão geral de produção
-- `docs/01_GAME_DESIGN.md` — regras do jogo
-- `docs/02_ARCHITECTURE.md` — arquitetura técnica
-- `docs/03_SYSTEMS.md` — especificação dos sistemas
-- `docs/04_CONTENT_PLAN.md` — conteúdo planejado
-- `docs/05_ART_DIRECTION.md` — direção visual
-- `docs/ASSET_WORKFLOW.md` — política e fluxo progressivo de assets
-- `docs/ROADMAP.md` — fases de desenvolvimento
-- `docs/TEST_PLAN.md` — estratégia de testes
-- `docs/ANDROID.md` — requisitos mobile
-- `docs/DECISIONS.md` — decisões permanentes
-- `docs/HANDOFF.md` — estado atual para troca de IA
-- `docs/CHANGELOG.md` — histórico
-- `docs/TODO.md` — próximas tarefas
-- `docs/BUGS.md` — bugs conhecidos
+## AI-assisted development
 
-## Política de assets
+The project includes `AGENTS.md`, `CLAUDE.md`, `CHATGPT.md`, handoff, decisions, roadmap and asset workflow documents to support context-preserving work between coding agents. The owner reports using Codex, Claude Code and ChatGPT; claims about a historical prompt or review are only made when recorded in the repository.
 
-Sprites, animações, efeitos e demais assets finais serão adicionados **progressivamente** durante o desenvolvimento.
+See [docs/AI_DEVELOPMENT.md](docs/AI_DEVELOPMENT.md) and [docs/CASE_STUDIES.md](docs/CASE_STUDIES.md).
 
-A ausência de arte final **não bloqueia nenhuma fase de programação**.
+## Intellectual property
 
-- placeholders são permitidos durante prototipagem;
-- placeholder não é asset final;
-- assistentes de IA não devem inventar nem redesenhar arte final sem solicitação;
-- gameplay e camada visual permanecem desacoplados;
-- movimento, HP, IA, combate, XP e armas não dependem da textura provisória;
-- um asset só é oficial após aprovação.
+The project policy forbids third-party sprites, tilesets, audio, models and recognizable assets from other games. Asset provenance is tracked in [ASSET_REGISTRY.md](ASSET_REGISTRY.md).
 
-Estados: `PLACEHOLDER` → `CANDIDATE` → `APPROVED` → `INTEGRATED`.
+## Author and license
 
-Detalhes em `docs/ASSET_WORKFLOW.md` e `DEC-013` em `docs/DECISIONS.md`.
+Leonardo Alves Delfino.
 
-## Primeira meta
-
-Criar um vertical slice totalmente jogável:
-
-- 1 personagem;
-- 1 mapa;
-- movimentação;
-- câmera;
-- 3 tipos de inimigos;
-- spawn progressivo;
-- HP e dano;
-- 3 armas;
-- experiência;
-- level up;
-- escolha de 3 melhorias;
-- 1 chefe;
-- HUD;
-- game over;
-- vitória;
-- partida de aproximadamente 10 minutos.
-
-Somente após esse núcleo estar divertido e estável iniciaremos expansão de conteúdo.
+No license file was found during this audit. No license is assumed on the author's behalf.

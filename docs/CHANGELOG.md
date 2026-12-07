@@ -6,6 +6,13 @@ Formato inspirado em Keep a Changelog, sem obrigação rígida.
 
 ## Unreleased
 
+### Portfolio audit — 2026-12-07
+
+- README reorganized in English with a Portuguese translation and explicit project status.
+- Added `docs/AI_DEVELOPMENT.md` and `docs/CASE_STUDIES.md` to separate repository evidence from historical claims.
+- Reran all 21 scripted suites headlessly with the official Godot 4.7.2 console binary; 21/21 exited successfully.
+- Kept visual QA, Android export and physical-device measurements explicitly pending.
+
 ### Added
 
 - documentação inicial do projeto;

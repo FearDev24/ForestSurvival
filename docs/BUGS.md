@@ -1,5 +1,11 @@
 # Bugs conhecidos
 
+## AUDIT-2026-12-07 — Validation environment unavailable
+
+**Status:** bloqueio de validação local
+
+The documented Godot executable was not present in the audit environment. This is not classified as a gameplay bug; it prevents reproducing the current suites and visual captures until Godot 4.7.2 is available.
+
 ## BUG-001 — Sheet do druida excede o limite de textura de GPUs Android antigas
 
 **Status:** corrigido
