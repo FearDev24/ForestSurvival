@@ -6,6 +6,12 @@ Formato inspirado em Keep a Changelog, sem obrigação rígida.
 
 ## Unreleased
 
+### Portfolio audit — 2026-12-07
+
+- README reorganized in English with a Portuguese translation and explicit project status.
+- Added `docs/AI_DEVELOPMENT.md` and `docs/CASE_STUDIES.md` to separate repository evidence from historical claims.
+- Recorded that Godot was not available in the audit environment; no test suite was marked as rerun.
+
 ### Added
 
 - documentação inicial do projeto;

@@ -1,5 +1,11 @@
 # TODO
 
+## Portfolio audit — 2026-12-07
+
+- [ ] Install or provide Godot 4.7.2 before claiming a reproduced test run.
+- [ ] Re-run the documented headless suites and record the exact results.
+- [ ] Re-run visual captures and Android/device checks before publishing current performance claims.
+
 # Concluído
 
 FASE 0 — Fundação.

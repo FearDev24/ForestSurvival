@@ -3090,3 +3090,10 @@ Ver `docs/ROADMAP.md`. As **vinte e uma** suítes continuam passando
 # Regra permanente de assets
 
 Falta de sprite, animação ou efeito **não é bloqueio**. Use placeholder sob o nó `Visual`, mantenha gameplay desacoplado da arte e siga `docs/ASSET_WORKFLOW.md`.
+
+# Auditoria de portfólio — 2026-12-07
+
+- A auditoria criou a branch local `portfolio/professional-audit`.
+- O README passou a separar vertical slice implementada, roadmap e evidências históricas.
+- O ambiente da auditoria não possui Godot 4.7.2; as suítes e capturas não foram rerun e não são declaradas como aprovadas nesta execução.
+- Antes de publicar novas alegações de desempenho ou compatibilidade Android, executar novamente as suítes, capturas e testes em dispositivo descritos neste arquivo e em `docs/TEST_PLAN.md`.
